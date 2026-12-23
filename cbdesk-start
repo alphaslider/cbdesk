@@ -1,0 +1,22 @@
+#!/bin/sh
+# Start cbdesk in a full-screen nested X server.
+#   cbdesk-start                full screen
+#   cbdesk-start 1280x720       in a window of that size
+export PATH="$HOME/.local/bin:$PATH"
+command -v Xephyr >/dev/null || { echo "Xephyr is missing. Run ./install.sh"; exit 1; }
+n=5
+while [ -e /tmp/.X11-unix/X$n ] || [ -e /tmp/.X$n-lock ]; do n=$((n+1)); done
+if [ -n "$1" ]; then size="-screen $1"; else size="-fullscreen"; fi
+Xephyr :$n $size -nolisten tcp -title cbdesk &
+X=$!
+trap 'kill $X 2>/dev/null' EXIT INT TERM
+i=0
+while [ ! -e /tmp/.X11-unix/X$n ]; do
+  i=$((i+1))
+  [ $i -gt 100 ] || ! kill -0 $X 2>/dev/null && { echo "Xephyr did not start"; exit 1; }
+  sleep 0.1
+done
+# Keep apps inside this desktop instead of opening on the Chrome desktop.
+unset WAYLAND_DISPLAY
+export DISPLAY=:$n GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb SDL_VIDEODRIVER=x11
+cbwm

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The master right-click menu.
+     <item label="Name" exec="command"/>   your own entry
+     <apps category="A,B"/>                fills in installed apps of those categories
+     <menu label="Name"> ... </menu>       submenu
+     Write & as &amp; inside values. -->
+<menus>
+  <item label="Terminal" exec="xterm -fa Monospace -fs 11 -bg '#17191a' -fg '#e0e0e0'"/>
+  <item label="File Manager" exec="cbfm"/>
+  <separator/>
+  <menu label="Multimedia">
+    <apps category="AudioVideo,Audio,Video"/>
+  </menu>
+  <menu label="Graphics">
+    <apps category="Graphics"/>
+  </menu>
+  <menu label="Internet">
+    <apps category="Network"/>
+    <item label="Web link in Chrome" exec="xdg-open https://www.google.com"/>
+  </menu>
+  <menu label="Office">
+    <apps category="Office"/>
+  </menu>
+  <menu label="Development">
+    <apps category="Development"/>
+    <item label="Python shell" exec="xterm -e python3"/>
+  </menu>
+  <menu label="Games">
+    <apps category="Game"/>
+  </menu>
+  <menu label="Education and Science">
+    <apps category="Education,Science"/>
+  </menu>
+  <menu label="System">
+    <apps category="System,Monitor"/>
+    <item label="Process viewer" exec="xterm -e htop"/>
+  </menu>
+  <menu label="Accessories">
+    <apps category="Utility,Accessibility"/>
+  </menu>
+  <menu label="Settings and Other">
+    <item label="Edit colours (theme.conf)" exec="mousepad ~/.config/cbdesk/theme.conf"/>
+    <item label="Edit menu (menu.xml)" exec="mousepad ~/.config/cbdesk/menu.xml"/>
+    <item label="Edit startup list" exec="mousepad ~/.config/cbdesk/autostart"/>
+    <item label="Restart dock, clock and monitor" action="restart-panels"/>
+    <separator/>
+    <apps category="Settings"/>
+    <apps category="Other"/>
+  </menu>
+  <separator/>
+  <item label="Exit desktop" action="exit"/>
+</menus>

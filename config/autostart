@@ -1,0 +1,4 @@
+# Startup list: one program per line, each ending in &
+cbconky &
+cbdock &
+cbclock &
